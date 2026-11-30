@@ -1,0 +1,7 @@
+.git
+.env
+.venv
+.openai
+models
+__pycache__
+tests

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#123f42" />
+    <meta
+      name="description"
+      content="Speak a tiffin order change and hear today's packing count in English, Hindi or Marathi."
+    />
+    <title>Dabba Ginti · Kitchen packing list</title>
+    <link rel="icon" type="image/svg+xml" href="./tiffin.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="bar wrap">
+        <a class="brand" href="./"
+          ><img src="./tiffin.svg" width="42" height="42" alt="" /><span
+            >Dabba Ginti</span
+          ></a
+        ><span class="location">Pune kitchen <i></i> Lunch service</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="page-heading">
+        <div>
+          <p class="kicker">KITCHEN WORKSPACE</p>
+          <h1>Lunch packing list</h1>
+          <p id="date-caption"></p>
+        </div>
+        <label class="day-select"
+          >Packing day
+          <select id="day">
+            <option value="0">Today</option>
+            <option value="1">Tomorrow · demo</option>
+          </select></label
+        >
+      </div>
+      <div class="workbench">
+        <section class="voice" aria-labelledby="voice-title">
+          <div class="voice-head">
+            <span class="eyebrow"><i></i> KITCHEN ASSISTANT</span
+            ><span id="status" data-mode="idle" role="status">Ready</span>
+          </div>
+          <h2 id="voice-title">Speak an order change</h2>
+          <div class="conversation" aria-live="polite" aria-atomic="true">
+            <div id="heard-row" hidden>
+              <span class="caption">YOU SAID</span>
+              <p id="transcript"></p>
+            </div>
+            <span class="caption" id="reply-label">DABBA GINTI</span>
+            <p id="reply">
+              Whose lunch order has changed? Try “Give Amit one extra.”
+            </p>
+          </div>
+          <button type="button" class="mic-button" id="voice-start">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              aria-hidden="true"
+            >
+              <rect x="9" y="2" width="6" height="13" rx="3" />
+              <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8" /></svg
+            ><span id="mic-label">Start microphone</span>
+          </button>
+          <p id="voice-note" class="note">
+            Keep your hands free. Say “bas” to end the session.
+          </p>
+          <div class="preferences">
+            <label
+              >Voice language<select id="language">
+                <option value="en-IN">English (India)</option>
+                <option value="hi-IN">हिन्दी · Hindi</option>
+                <option value="mr-IN">मराठी · Marathi</option>
+              </select></label
+            ><label
+              >Recognizer<select id="engine">
+                <option value="auto">Automatic</option>
+                <option value="local" hidden>Local Whisper</option>
+                <option value="browser">Browser speech</option>
+              </select></label
+            >
+          </div>
+          <div class="seam"></div>
+          <form id="command-form">
+            <label for="command">Type a command</label>
+            <div class="input-row">
+              <input
+                id="command"
+                autocomplete="off"
+                maxlength="200"
+                placeholder="e.g. Skip Neha today"
+              /><button id="send-command" type="submit">Send</button>
+            </div>
+          </form>
+          <div class="examples">
+            <span>Try</span>
+            <div id="examples"></div>
+          </div>
+        </section>
+        <section class="ledger" aria-labelledby="ledger-title">
+          <div class="ledger-head">
+            <div>
+              <p class="kicker">DISPATCH SHEET</p>
+              <h2 id="ledger-title">Route counts</h2>
+            </div>
+            <div class="total-pill">
+              <strong id="total">5</strong><span>boxes</span>
+            </div>
+          </div>
+          <div id="route-list"></div>
+          <div class="ledger-foot">
+            <span class="disk"></span
+            ><span id="save-state">Saved on this device</span>
+          </div>
+          <details id="journal">
+            <summary>
+              Confirmed changes <span id="change-count">0</span>
+            </summary>
+            <ol id="changes"></ol>
+          </details>
+        </section>
+      </div>
+      <footer>
+        <span>Dabba Ginti <b lang="hi">डब्बा गिनती</b></span
+        ><span>Demo kitchen · Fictional orders</span>
+      </footer>
+    </main>
+    <script type="module" src="./app.mjs"></script>
+  </body>
+</html>

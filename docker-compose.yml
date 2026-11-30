@@ -1,0 +1,10 @@
+services:
+  kitchen:
+    build: .
+    ports:
+      - "${DABBA_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/api/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
